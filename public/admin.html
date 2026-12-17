@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feane Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            color: #222;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #222;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 35px;
+            color: #333;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        button {
+            background: #ffbe33;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            background: white;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #222;
+            color: white;
+        }
+
+        .status {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #c0392b;
+        }
+
+        .success {
+            color: #188038;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <h1>Feane Admin Dashboard</h1>
+        <button id="logout-btn">Logout</button>
+    </div>
+
+    <p id="status" class="status">Loading admin data...</p>
+
+    <h2>Customer Bookings</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Guests</th>
+                    <th>Dining</th>
+                    <th>Requests</th>
+                </tr>
+            </thead>
+            <tbody id="bookings-table">
+                <tr>
+                    <td colspan="8">Loading bookings...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Contact Messages</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                </tr>
+            </thead>
+            <tbody id="messages-table">
+                <tr>
+                    <td colspan="4">Loading messages...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    const token = localStorage.getItem("feaneToken");
+
+    const statusMessage = document.getElementById("status");
+    const bookingsTable = document.getElementById("bookings-table");
+    const messagesTable = document.getElementById("messages-table");
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+        localStorage.removeItem("feaneToken");
+        window.location.href = "index.html";
+    });
+
+    async function loadAdminData() {
+
+        if (!token) {
+            statusMessage.textContent = "Please log in as an admin first.";
+            statusMessage.className = "status error";
+            bookingsTable.innerHTML = "";
+            messagesTable.innerHTML = "";
+            return;
+        }
+
+        try {
+            const headers = {
+                "Authorization": `Bearer ${token}`
+            };
+
+            const [bookingsResponse, messagesResponse] = await Promise.all([
+                fetch("/api/admin/bookings", { headers }),
+                fetch("/api/admin/messages", { headers })
+            ]);
+
+            if (bookingsResponse.status === 401 || messagesResponse.status === 401) {
+                throw new Error("Your session expired. Please log in again.");
+            }
+
+            if (bookingsResponse.status === 403 || messagesResponse.status === 403) {
+                throw new Error("Access denied. Admin account required.");
+            }
+
+            if (!bookingsResponse.ok || !messagesResponse.ok) {
+                throw new Error("Could not load admin data.");
+            }
+
+            const bookings = await bookingsResponse.json();
+            const messages = await messagesResponse.json();
+
+            bookingsTable.innerHTML = "";
+
+            if (bookings.length === 0) {
+                bookingsTable.innerHTML =
+                    '<tr><td colspan="8">No bookings found.</td></tr>';
+            } else {
+                bookings.forEach(booking => {
+                    const row = document.createElement("tr");
+
+                    [
+                        booking.id,
+                        booking.fullname || "Unknown",
+                        booking.email || "Unknown",
+                        booking.date,
+                        booking.time,
+                        booking.guests,
+                        booking.dining || "-",
+                        booking.requests || "-"
+                    ].forEach(value => {
+                        const cell = document.createElement("td");
+                        cell.textContent = value;
+                        row.appendChild(cell);
+                    });
+
+                    bookingsTable.appendChild(row);
+                });
+            }
+
+            messagesTable.innerHTML = "";
+
+            if (messages.length === 0) {
+                messagesTable.innerHTML =
+                    '<tr><td colspan="4">No messages found.</td></tr>';
+            } else {
+                messages.forEach(message => {
+                    const row = document.createElement("tr");
+
+                    [
+                        message.id,
+                        message.name,
+                        message.email,
+                        message.message
+                    ].forEach(value => {
+                        const cell = document.createElement("td");
+                        cell.textContent = value;
+                        row.appendChild(cell);
+                    });
+
+                    messagesTable.appendChild(row);
+                });
+            }
+
+            statusMessage.textContent = "Admin data loaded successfully!";
+            statusMessage.className = "status success";
+
+        } catch (error) {
+            statusMessage.textContent = error.message;
+            statusMessage.className = "status error";
+        }
+    }
+
+    loadAdminData();
+</script>
+
+</body>
+</html>

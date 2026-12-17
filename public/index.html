@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feane | Fast Casual Restaurant</title>
+    <meta name="description" content="Feane is a fast casual restaurant concept with burgers, pizza, pasta and more, made fresh to order. A responsive single page website built with HTML, CSS and vanilla JavaScript.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:title" content="Feane | Fast Casual Restaurant">
+    <meta property="og:description" content="A responsive single page restaurant website built with HTML, CSS and vanilla JavaScript.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+
+    <!-- Web font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/spa.css">
+
+    <!-- Lets the stylesheet know JavaScript is available (progressive enhancement) -->
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+    <a class="skip-link" href="#home">Skip to content</a>
+
+    <!-- One fixed background video behind every section -->
+    <video class="bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="media/cooking.mp4" type="video/mp4">
+    </video>
+    <div class="bg-overlay" aria-hidden="true"></div>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="site-header">
+        <div class="nav container">
+            <a href="#home" class="brand">
+                <img src="images/logo.svg" alt="" class="brand-logo" width="44" height="44">
+                <span class="brand-name">Feane</span>
+            </a>
+
+            <nav id="site-nav" class="nav-links" aria-label="Main">
+                <a href="#home" class="active" aria-current="true">Home</a>
+                <a href="#media">Media</a>
+                <a href="#services">Services</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#contact">Contact</a>
+                <a href="#register">Register</a>
+            </nav>
+
+            <a href="#services" class="btn nav-cta">Order Online</a>
+
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===================== 1. HOME ===================== -->
+        <section class="section hero" id="home" aria-labelledby="home-title">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="badge">Chef's masterpiece</p>
+                    <h1 id="home-title">Fast Food Restaurant</h1>
+                    <p class="hero-text">
+                        Enjoy delicious burgers made with fresh ingredients, rich flavours and passion.
+                        Visit us for a memorable dining experience with food you'll love.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#services" class="btn">Order now</a>
+                        <a href="#register" class="btn btn-outline">Book a table</a>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <div class="frame">
+                        <img src="images/bur.jpg" alt="Freshly prepared burger with melted cheese, lettuce and tomato">
+                        <span class="certified">100% Chef Certified</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 2. MEDIA ===================== -->
+        <section class="section" id="media" aria-labelledby="media-title">
+            <div class="container">
+                <header class="section-head">
+                    <h2 id="media-title">Today's special offers</h2>
+                    <p class="lead">Limited-time discounts from our executive chefs. Grab them before the timer runs out.</p>
+                </header>
+
+                <div class="offers">
+                    <article class="offer glass">
+                        <span class="timer" role="timer" data-countdown="12789" aria-label="Time left on this offer">03:33:09</span>
+
+                        <div class="offer-photo">
+                            <img src="images/offer1.jpg" alt="Double cheese burger" loading="lazy">
+                            <span class="hot">Hot offer</span>
+                        </div>
+
+                        <div class="offer-body">
+                            <span class="tag">Limited promo</span>
+                            <h3>Tasty Thursdays</h3>
+                            <p>Enjoy 20% off on all double cheese and gourmet burgers.</p>
+                            <div class="offer-bottom">
+                                <p class="discount">20% <span>off</span></p>
+                                <a href="#services" class="btn btn-small">Order now</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="offer glass">
+                        <span class="timer" role="timer" data-countdown="27189" aria-label="Time left on this offer">07:33:09</span>
+
+                        <div class="offer-photo">
+                            <img src="images/offer2.jpg" alt="Pizza with melted cheese" loading="lazy">
+                            <span class="hot">Hot offer</span>
+                        </div>
+
+                        <div class="offer-body">
+                            <span class="tag">Weekly special</span>
+                            <h3>Pizza Days</h3>
+                            <p>Authentic thin-crust pizza with stretching melted mozzarella and fresh basil.</p>
+                            <div class="offer-bottom">
+                                <p class="discount">15% <span>off</span></p>
+                                <a href="#services" class="btn btn-small">Order now</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="panel glass info">
+                    <img src="images/info.jpg" alt="Chef preparing food in our kitchen" class="info-img" loading="lazy">
+                    <div>
+                        <h3>Why choose Feane</h3>
+                        <p>
+                            Every dish is prepared fresh to order by our chefs, using quality ingredients
+                            and recipes we are proud of. Here is what makes us different:
+                        </p>
+                        <ul>
+                            <li>Fresh ingredients delivered daily</li>
+                            <li>Prepared by experienced chefs</li>
+                            <li>Fast delivery and friendly service</li>
+                            <li>New weekly offers and discounts</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="panel glass">
+                    <h3>How to order</h3>
+                    <ol>
+                        <li>Choose your favourite dish from the menu.</li>
+                        <li>Click the Order now button on the offer you like.</li>
+                        <li>Confirm your address and payment method.</li>
+                        <li>Sit back and enjoy your meal.</li>
+                    </ol>
+                </div>
+
+                <div class="panel glass">
+                    <h3>Offer prices</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <caption>Current special offers and prices</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Item</th>
+                                    <th scope="col">Size</th>
+                                    <th scope="col">Price</th>
+                                    <th scope="col">Discount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Double Cheese Burger</td>
+                                    <td>Regular</td>
+                                    <td>$8.00</td>
+                                    <td>20%</td>
+                                </tr>
+                                <tr>
+                                    <td>Margherita Pizza</td>
+                                    <td>Medium</td>
+                                    <td>$12.00</td>
+                                    <td>15%</td>
+                                </tr>
+                                <tr>
+                                    <td>Crispy Fries</td>
+                                    <td>Large</td>
+                                    <td>$4.00</td>
+                                    <td>10%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 3. SERVICES ===================== -->
+        <section class="section" id="services" aria-labelledby="services-title">
+            <div class="container">
+                <header class="section-head">
+                    <h2 id="services-title">Our delicious menu</h2>
+                    <p class="lead">Fresh, hot and made to order. Pick a favourite below.</p>
+                </header>
+
+                <div class="filter-bar glass">
+                    <div class="filter-buttons" role="group" aria-label="Filter dishes by category">
+                        <button class="filter-btn active" type="button" data-category="all" aria-pressed="true">All items</button>
+                        <button class="filter-btn" type="button" data-category="burgers" aria-pressed="false">Burgers</button>
+                        <button class="filter-btn" type="button" data-category="pizza" aria-pressed="false">Pizza</button>
+                        <button class="filter-btn" type="button" data-category="salad" aria-pressed="false">Salad</button>
+                        <button class="filter-btn" type="button" data-category="pasta" aria-pressed="false">Pasta</button>
+                        <button class="filter-btn" type="button" data-category="juice" aria-pressed="false">Juice</button>
+                        <button class="filter-btn" type="button" data-category="sandwich" aria-pressed="false">Sandwich</button>
+                    </div>
+
+                    <div class="filter-tools">
+                        <input type="search" id="menu-search" placeholder="Search the menu" aria-label="Search the menu">
+                        <select id="menu-sort" aria-label="Sort the menu">
+                            <option value="featured">Featured</option>
+                            <option value="az">Name A to Z</option>
+                            <option value="za">Name Z to A</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p class="menu-count" id="menu-count" aria-live="polite">Showing all 6 dishes</p>
+
+                <div class="cards-container" id="menu-cards">
+                    <article class="card glass" data-category="burgers">
+                        <img src="images/BURGER%20-%20Copy.jpg" alt="Cheeseburger with fries on a dark wooden board" loading="lazy">
+                        <h3>Classic Burger</h3>
+                        <p>Enjoy a juicy burger with a tender patty, fresh lettuce, cheese, and our special sauce.</p>
+                        <a href="#register" class="card-link">Book a table</a>
+                    </article>
+
+                    <article class="card glass" data-category="pizza">
+                        <img src="images/piza.jpg" alt="Margherita pizza with basil leaves" loading="lazy">
+                        <h3>Pizza</h3>
+                        <p>Enjoy our delicious pizza topped with melted cheese, fresh vegetables, and flavorful toppings.</p>
+                        <a href="#register" class="card-link">Book a table</a>
+                    </article>
+
+                    <article class="card glass" data-category="salad">
+                        <img src="images/S.jpg" alt="Fresh salad on a black plate" loading="lazy">
+                        <h3>Fresh Salad</h3>
+                        <p>A refreshing mix of fresh vegetables and crisp greens, perfect for a light and healthy meal.</p>
+                        <a href="#register" class="card-link">Book a table</a>
+                    </article>
+
+                    <article class="card glass" data-category="pasta">
+                        <img src="images/pasta.jpg" alt="Bowl of pasta with tomato sauce" loading="lazy">
+                        <h3>Italian Pasta</h3>
+                        <p>Delight in perfectly cooked pasta tossed with rich sauce, herbs, and delicious seasonings.</p>
+                        <a href="#register" class="card-link">Book a table</a>
+                    </article>
+
+                    <article class="card glass" data-category="juice">
+                        <img src="images/drinks.jfif" alt="Colourful fruit drinks in glasses" loading="lazy">
+                        <h3>Fresh Juice</h3>
+                        <p>Enjoy refreshing fruit juice made with fresh fruits, full of natural flavor.</p>
+                        <a href="#register" class="card-link">Book a table</a>
+                    </article>
+
+                    <article class="card glass" data-category="sandwich">
+                        <img src="images/sand.jpg" alt="Toasted club sandwich on a wooden board" loading="lazy">
+                        <h3>Club Sandwich</h3>
+                        <p>A delicious triple-layer sandwich filled with chicken, fresh lettuce, cheese, and creamy mayonnaise.</p>
+                        <a href="#register" class="card-link">Book a table</a>
+                    </article>
+                </div>
+
+                <p class="menu-empty" id="menu-empty" hidden>No dishes match your search. Try another word or choose All items.</p>
+            </div>
+        </section>
+
+        <!-- ===================== 4. PORTFOLIO ===================== -->
+        <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+            <div class="container">
+                <header class="section-head">
+                    <h2 id="portfolio-title">The place and the people</h2>
+                    <p class="lead">A look behind the counter, around the tables and into the moments we love. Select a photo to see it larger.</p>
+                </header>
+
+                <div class="gallery">
+                    <figure class="gallery-item">
+                        <button class="gallery-open" type="button" aria-haspopup="dialog">
+                            <img src="images/8.jpg" alt="Friends sharing a candlelit meal at a long wooden table" loading="lazy">
+                        </button>
+                        <figcaption>Good food tastes better shared.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <button class="gallery-open" type="button" aria-haspopup="dialog">
+                            <img src="images/7.jpg" alt="Bar counter lit by hanging bulbs, with shelves of bottles" loading="lazy">
+                        </button>
+                        <figcaption>Cold drinks at the bar.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <button class="gallery-open" type="button" aria-haspopup="dialog">
+                            <img src="images/6.jpg" alt="Chef cooking over tall flames at an open grill" loading="lazy">
+                        </button>
+                        <figcaption>The grill never sleeps.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <button class="gallery-open" type="button" aria-haspopup="dialog">
+                            <img src="images/5.jpg" alt="Busy dining hall with paper lanterns and string lights" loading="lazy">
+                        </button>
+                        <figcaption>Our dining room, lit for long evenings.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <button class="gallery-open" type="button" aria-haspopup="dialog">
+                            <img src="images/4.jpg" alt="Chef preparing food in a dim kitchen under hanging lamps" loading="lazy">
+                        </button>
+                        <figcaption>Every order starts at the stove.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <button class="gallery-open" type="button" aria-haspopup="dialog">
+                            <img src="images/3.jpg" alt="Slice of orange and a fork on a small plate" loading="lazy">
+                        </button>
+                        <figcaption>Fresh citrus to finish.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <button class="gallery-open" type="button" aria-haspopup="dialog">
+                            <img src="images/2.jpg" alt="Tomatoes, eggs, bread and cabbage on a wooden board" loading="lazy">
+                        </button>
+                        <figcaption>Fresh ingredients, delivered every morning.</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <button class="gallery-open" type="button" aria-haspopup="dialog">
+                            <img src="images/1.jpg" alt="Table set with flowers and wine glasses" loading="lazy">
+                        </button>
+                        <figcaption>A table set for you.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 5. CONTACT ===================== -->
+        <section class="section" id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <header class="section-head">
+                    <h2 id="contact-title">Let's talk food</h2>
+                    <p class="lead">Feane is a small restaurant that cooks everything fresh to order. Questions, bookings or feedback, we read every message.</p>
+                </header>
+
+                <div class="contact-grid">
+                    <div class="about">
+                        <ul class="info-list">
+                            <li><span class="info-title">Address</span><span>12 Garden Road, Lahore</span></li>
+                            <li><span class="info-title">Phone</span><span>+92 300 0000000</span></li>
+                            <li><span class="info-title">Hours</span><span>Daily, 12 pm to 11 pm</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="form-card glass">
+                        <h3>Send a message</h3>
+
+                        <form id="contact-form" class="stack-form">
+                            <label for="contact-name">Your name</label>
+                            <input type="text" id="contact-name" name="name" placeholder="Ali Khan" required minlength="2" autocomplete="name">
+
+                            <label for="contact-email">Email</label>
+                            <input type="email" id="contact-email" name="email" placeholder="name@example.com" required autocomplete="email">
+                            <span id="email-hint" class="hint" aria-live="polite"></span>
+
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" name="message" rows="5" maxlength="300" required></textarea>
+                            <span id="char-count" class="hint" aria-live="polite">300 characters left</span>
+
+                            <button type="submit" class="btn">Send message</button>
+                            <p id="form-message" class="form-status" role="status"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+<!-- ========== REGISTER / LOGIN / BOOKING SECTION ========== -->
+<section id="register" class="section">
+    <div class="container">
+
+        <div class="section-head">
+            <h2>Reserve Your Table</h2>
+            <p class="lead">
+                Create an account or log in to reserve your table.
+            </p>
+        </div>
+
+        <!-- CREATE ACCOUNT -->
+        <form id="signup-form" class="register-form glass" novalidate>
+
+            <fieldset>
+                <legend>Create Account</legend>
+
+                <label for="fullname" class="req">Full name</label>
+                <input
+                    type="text"
+                    id="fullname"
+                    name="fullname"
+                    placeholder="Ali Khan"
+                    autocomplete="name"
+                    required
+                >
+
+                <label for="signup-email" class="req">Email</label>
+                <input
+                    type="email"
+                    id="signup-email"
+                    name="email"
+                    placeholder="name@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="signup-password" class="req">Password</label>
+                <input
+                    type="password"
+                    id="signup-password"
+                    name="password"
+                    placeholder="At least 8 characters"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button type="submit" class="btn">
+                    Create Account
+                </button>
+
+                <p id="signup-message" class="form-status form-status-wide"
+                    aria-live="polite"></p>
+            </fieldset>
+
+        </form>
+
+        <!-- LOGIN -->
+        <form id="login-form" class="register-form glass" novalidate>
+
+            <fieldset>
+                <legend>Login</legend>
+
+                <label for="login-email" class="req">Email</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    name="email"
+                    placeholder="name@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="login-password" class="req">Password</label>
+                <input
+                    type="password"
+                    id="login-password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" class="btn">
+                    Login
+                </button>
+
+                <p id="login-message" class="form-status form-status-wide"
+                    aria-live="polite"></p>
+            </fieldset>
+
+        </form>
+
+        <!-- BOOKING LOGIN MESSAGE -->
+        <p id="booking-login-note" aria-live="polite">
+            Please log in before making a booking.
+        </p>
+
+        <!-- BOOKING -->
+        <form id="booking-form" class="register-form glass" hidden>
+
+            <fieldset>
+                <legend>Book a Table</legend>
+
+                <label for="date" class="req">Date</label>
+                <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    required
+                >
+
+                <label for="time" class="req">
+                    Time (12:00 to 23:00)
+                </label>
+                <input
+                    type="time"
+                    id="time"
+                    name="time"
+                    min="12:00"
+                    max="23:00"
+                    required
+                >
+
+                <label for="guests" class="req">
+                    Number of guests (1 to 20)
+                </label>
+                <input
+                    type="number"
+                    id="guests"
+                    name="guests"
+                    min="1"
+                    max="20"
+                    value="2"
+                    required
+                >
+
+                <p class="group-title">Dining type</p>
+
+                <div class="choices">
+                    <label class="choice">
+                        <input
+                            type="radio"
+                            name="dining"
+                            value="Dine-in"
+                            checked
+                        >
+                        Dine-in
+                    </label>
+
+                    <label class="choice">
+                        <input
+                            type="radio"
+                            name="dining"
+                            value="Takeaway"
+                        >
+                        Takeaway
+                    </label>
+
+                    <label class="choice">
+                        <input
+                            type="radio"
+                            name="dining"
+                            value="Delivery"
+                        >
+                        Delivery
+                    </label>
+                </div>
+
+                <label for="requests">Special requests</label>
+                <textarea
+                    id="requests"
+                    name="requests"
+                    rows="4"
+                    placeholder="Window seat, birthday cake, etc."
+                ></textarea>
+
+                <div class="actions">
+                    <button type="submit" class="btn">
+                        Book Now
+                    </button>
+
+                    <button type="reset" class="btn btn-outline">
+                        Reset Booking
+                    </button>
+                </div>
+
+                <p id="reg-message" class="form-status form-status-wide"
+                    aria-live="polite"></p>
+            </fieldset>
+
+        </form>
+
+    </div>
+</section>
+<!-- ========== END REGISTER / LOGIN / BOOKING SECTION ========== -->
+
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <section class="footer-col">
+                    <h3>Contact us</h3>
+                    <ul class="footer-list">
+                        <li><span aria-hidden="true">&#128222;</span> +92 300 0000000</li>
+                        <li><span aria-hidden="true">&#9993;</span> hello@feane.example</li>
+                        <li><span aria-hidden="true">&#128205;</span> 12 Garden Road, Lahore</li>
+                    </ul>
+                </section>
+
+                <section class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="images/logo.svg" alt="" width="44" height="44">
+                        <span>Feane</span>
+                    </div>
+                    <p>Fresh, hot and made to order, with a little fire in every dish.</p>
+                    <ul class="social">
+                        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">f</a></li>
+                        <li><a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)">x</a></li>
+                        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a></li>
+                        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">ig</a></li>
+                    </ul>
+                </section>
+
+                <section class="footer-col">
+                    <h3>Opening hours</h3>
+                    <p class="days">Every day, Monday to Sunday</p>
+                    <p class="hours">12:00 PM to 11:00 PM</p>
+                    <p class="note">Kitchen closes at 10:30 PM</p>
+                </section>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="newsletter">
+                    <label for="newsletter-email">Join our newsletter</label>
+                    <form class="newsletter-field" id="newsletter-form">
+                        <input type="email" id="newsletter-email" placeholder="Your email address" required autocomplete="email">
+                        <button type="submit" aria-label="Subscribe">&#10148;</button>
+                    </form>
+                    <p id="newsletter-message" class="form-status" role="status"></p>
+                </div>
+
+                <p class="copyright">&copy; <span id="year">2026</span> Feane Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating controls -->
+    <button class="to-top" type="button" aria-label="Back to top">&#8593;</button>
+    <button class="sound-btn" id="sound-btn" type="button" aria-pressed="false">
+        <span class="sound-icon" aria-hidden="true">&#9835;</span>
+        <span class="sound-label">Play music</span>
+    </button>
+    <audio id="bg-audio" loop preload="none">
+        <source src="media/chef.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Photo viewer for the portfolio -->
+    <dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
+        <button class="lightbox-close" type="button" aria-label="Close photo">&times;</button>
+        <figure>
+            <img src="" alt="">
+            <figcaption></figcaption>
+        </figure>
+    </dialog>
+
+    <script src="js/spa.js" defer></script>
+</body>
+</html>
